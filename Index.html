@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Page Missions</title>
+<meta name="claude:search" content="A self-paced, interactive HTML and CSS course for beginner software development trainees. Seven short missions take you from installing VS Code to a styled two-page gym website with images, links, a table, a form and a date picker. Each mission has a live code editor with an instant preview and an automatic checklist, like a mini online code playground or coding bootcamp workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear, never childish
+   IDEA a coder's workbench: each mission is a real editor beside a real browser window
+   PICTURE the live editor + preview itself; hero shows "skeleton vs clothes" switch
+   COLOUR HTML orange #e34f26 dominant, CSS blue #1572b6 support, editor charcoal, white ground
+   TYPE Rubik display + Inter text + JetBrains Mono for code
+   LAYOUT orange hero band, sticky mission trail, missions as full-width bands; editor|preview side by side, stacked under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1b1d22,#eef0f4);--mute:light-dark(#5a606b,#a7adb8);--line:light-dark(#e3e5ea,#2c3039);--card:light-dark(#f6f7f9,#1d2027);--html:#e34f26;--htmlk:light-dark(#c13b17,#ff7a52);--css:light-dark(#1572b6,#5aa9e6);--ok:light-dark(#1d7a46,#5fd08f);--ed:#1f232b;--edk:#e6e9ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+code,pre,textarea.code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.9em;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:600 15px Inter,sans-serif;cursor:pointer;border-radius:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--css);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--html);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:17px;max-width:34em;margin:14px 0 0}
+.hero .big{font-weight:600}
+.demo{background:#fff;color:#1b1d22;border-radius:14px;overflow:hidden;box-shadow:0 18px 0 -8px #b8381a}
+.demo .bar{display:flex;align-items:center;gap:10px;background:#f0f1f4;padding:10px 14px;border-bottom:1px solid #dcdfe5}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#d0d3da}
+.demo .addr{flex:1;background:#fff;border-radius:6px;padding:3px 10px;font:13px "JetBrains Mono",monospace;color:#5a606b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switch{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#1b1d22;min-height:auto;padding:4px 6px;border:0;background:none}
+.switch span{width:40px;height:22px;border-radius:11px;background:#1572b6;position:relative;transition:background .2s}
+.switch span::after{content:"";position:absolute;top:3px;left:21px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-pressed=false] span{background:#9aa0aa}.switch[aria-pressed=false] span::after{left:3px}
+.stage{padding:18px;min-height:300px;font-family:"Times New Roman",serif}
+.stage.on{font-family:Inter,sans-serif;background:linear-gradient(135deg,#fff4e6,#ffe1d2)}
+.stage.on header{display:flex;align-items:center;gap:12px;background:#1f232b;color:#fff;border-radius:10px;padding:10px 14px}
+.stage.on header b{font:700 20px Rubik,sans-serif}
+.stage.on nav{margin-left:auto;display:flex;gap:12px}.stage.on nav a{color:#ffd2c2;text-decoration:none;font-weight:600}
+.stage.on h2{color:#c13b17;font:700 26px Rubik,sans-serif;margin:16px 0 4px}
+.stage.on .cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.stage.on .cls div{background:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:600;font-size:14px}
+.stage.on .cls img{width:100%;border-radius:8px;display:block;margin-bottom:4px}
+.stage:not(.on) .cls img{width:90px}
+.stage.on button{background:#e34f26;color:#fff;border:0;margin-top:12px}
+.stage:not(.on) button{border-radius:0;min-height:auto;padding:1px 6px;font:13px serif;background:#efefef;border:1px solid #767676}
+.cap{font-size:14px;margin-top:10px;opacity:.95}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Build your first web page, one mission at a time</h1>
+      <p><span class="big">HTML is the skeleton. CSS is the clothes.</span> In seven short missions you will set up VS Code, write real HTML, dress it in your favourite colours, then build a two-page gym website with images, links, a table, a form and a date picker.</p>
+      <p>Every mission has a live editor. Type on the left and the page updates on the right. A checklist ticks itself when you get it right. Then you rebuild it in VS Code on your own computer.</p>
+    </div>
+    <figure class="demo" style="margin:0">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">fitzone/index.html</span><button class="switch" id="heroSw" aria-pressed="true">CSS <span></span></button></div>
+      <div class="stage on" id="heroStage">
+        <header><img id="heroLogo" alt="FitZone Gym logo" width="44"><b>FitZone Gym</b><nav><a href="#m3">Home</a><a href="#m5">Join</a></nav></header>
+        <h2>Train your way</h2>
+        <p>Classes every day from 7 am. First week free.</p>
+        <div class="cls"><div><img data-img="images/yoga.jpg" alt="Yoga class">Yoga</div><div><img data-img="images/boxing.jpg" alt="Boxing class">Boxing</div><div><img data-img="images/spin.jpg" alt="Spin class">Spin</div></div>
+        <button type="button">Join now</button>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap cap">Flip the CSS switch. The words and pictures stay the same; only the clothes come off. Same HTML, different look.</div>
+</section>
+
+<style>
+.trail{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.trail .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);align-items:center}
+.trail a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);min-height:40px}
+.trail a b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--card);font:700 14px Rubik,sans-serif;border:2px solid var(--line)}
+.trail a.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.trail .meter{flex:none;margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap;padding-left:8px}
+@media(min-width:900px){.trail .wrap{padding-inline:max(5vw,16px)}}
+</style>
+<nav class="trail" aria-label="Missions">
+  <div class="wrap" id="trail"></div>
+</nav>
+
+<style>
+.mission{border-bottom:1px solid var(--line)}
+.mission:nth-of-type(even){background:var(--card)}
+.mhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:18px}
+.num{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--html);color:#fff;font:700 26px Rubik,sans-serif}
+.mission.cssm .num{background:var(--css)}
+.mhead h2{font-size:clamp(28px,3.4vw,40px)}
+.goal{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:20px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mission:nth-of-type(even) .box{background:var(--bg)}
+.box h3{font-size:19px;margin-bottom:8px}
+.box p{margin:0 0 8px}.box ul,.box ol{margin:0;padding-left:20px}.box li{margin-bottom:4px}
+pre.snip{background:var(--ed);color:var(--edk);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-size:14px;line-height:1.55;overflow-x:auto}
+.tagtbl{width:100%;border-collapse:collapse;font-size:15px}
+.tagtbl th,.tagtbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tagtbl th{font-size:14px;color:var(--mute);font-weight:600}
+.tagtbl td:first-child{white-space:nowrap}
+.vsc{margin-top:18px;border-left:4px solid var(--css);padding:4px 0 4px 16px}
+.vsc h3{font-size:19px;margin-bottom:6px;color:var(--css)}
+.vsc ol{margin:0;padding-left:20px}
+details.hint{margin-top:12px}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--htmlk);min-height:32px}
+.lvl{margin-top:12px;font-size:15px}.lvl b{color:var(--css)}
+@media(max-width:600px){.tagtbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{white-space:normal}}
+</style>
+
+<!-- MISSION 0 -->
+<style>
+.setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.vs{background:#181a20;border-radius:12px;overflow:hidden;position:relative}
+.vs svg{display:block;width:100%;height:auto}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px 16px;font-size:15px}
+.legend li{display:flex;gap:8px;align-items:baseline}
+.legend b{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--html);color:#fff;font-size:13px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin-top:3px;accent-color:var(--ok);flex:none}
+.steps label{cursor:pointer}
+.steps input:checked+label{color:var(--mute);text-decoration:line-through}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.keys div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.keys kbd{display:inline-block;font:600 14px "JetBrains Mono",monospace;background:var(--ed);color:#fff;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+@media(max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mission cssm" id="m0">
+ <div class="wrap">
+  <div class="mhead"><div class="num">0</div><div><h2>Meet VS Code, your code workshop</h2><p class="goal">Visual Studio Code is a free text editor from Microsoft, made for writing code. It colours your code so it is easy to read, suggests tags as you type, and with one extension it shows your page in the browser every time you save.</p></div></div>
+  <div class="setup">
+   <div>
+    <div class="vs">
+     <svg viewBox="0 0 640 380" role="img" aria-label="Sketch of the VS Code window with numbered parts">
+      <rect width="640" height="28" fill="#2b2e36"/><circle cx="16" cy="14" r="5" fill="#ff5f57"/><circle cx="32" cy="14" r="5" fill="#febc2e"/><circle cx="48" cy="14" r="5" fill="#28c840"/>
+      <rect y="28" width="48" height="330" fill="#22252c"/>
+      <g fill="#8a90a0"><rect x="14" y="44" width="20" height="24" rx="3"/><circle cx="24" cy="96" r="9" fill="none" stroke="#8a90a0" stroke-width="3"/></g>
+      <g><rect x="12" y="128" width="10" height="10" fill="#5aa9e6"/><rect x="26" y="128" width="10" height="10" fill="#5aa9e6"/><rect x="12" y="142" width="10" height="10" fill="#5aa9e6"/><rect x="28" y="140" width="10" height="10" fill="#5aa9e6" transform="rotate(20 33 145)"/></g>
+      <rect x="48" y="28" width="150" height="330" fill="#1d2027"/>
+      <text x="62" y="52" fill="#a7adb8" font-size="12" font-family="Inter,sans-serif">EXPLORER</text>
+      <text x="62" y="78" fill="#e6e9ef" font-size="13" font-family="Inter,sans-serif">v my-first-site</text>
+      <rect x="56" y="88" width="136" height="22" rx="4" fill="#2f3542"/><text x="78" y="104" fill="#ffb199" font-size="13" font-family="JetBrains Mono,monospace">index.html</text>
+      <text x="78" y="130" fill="#7cc4ff" font-size="13" font-family="JetBrains Mono,monospace">style.css</text>
+      <rect x="198" y="28" width="442" height="30" fill="#22252c"/><rect x="198" y="28" width="130" height="30" fill="#181a20"/><text x="212" y="48" fill="#e6e9ef" font-size="13" font-family="JetBrains Mono,monospace">index.html</text><circle cx="314" cy="43" r="4" fill="#e6e9ef"/>
+      <g font-family="JetBrains Mono,monospace" font-size="14">
+       <text x="212" y="90" fill="#6b7280">1</text><text x="240" y="90" fill="#7cc4ff">&lt;!DOCTYPE html&gt;</text>
+       <text x="212" y="116" fill="#6b7280">2</text><text x="240" y="116" fill="#7cc4ff">&lt;html <tspan fill="#ffd479">lang</tspan><tspan fill="#e6e9ef">=</tspan><tspan fill="#a5e075">"en"</tspan>&gt;</text>
+       <text x="212" y="142" fill="#6b7280">3</text><text x="256" y="142" fill="#7cc4ff">&lt;body&gt;</text>
+       <text x="212" y="168" fill="#6b7280">4</text><text x="272" y="168" fill="#7cc4ff">&lt;h1&gt;<tspan fill="#e6e9ef">Hi, I'm Sara</tspan>&lt;/h1&gt;</text>
+       <text x="212" y="194" fill="#6b7280">5</text><text x="272" y="194" fill="#7cc4ff">&lt;p&gt;<tspan fill="#e6e9ef">I love coding.</tspan>&lt;/p&gt;</text>
+       <text x="212" y="220" fill="#6b7280">6</text><text x="256" y="220" fill="#7cc4ff">&lt;/body&gt;</text>
+       <text x="212" y="246" fill="#6b7280">7</text><text x="240" y="246" fill="#7cc4ff">&lt;/html&gt;</text>
+      </g>
+      <rect y="358" width="640" height="22" fill="#1572b6"/><text x="560" y="374" fill="#fff" font-size="12" font-family="Inter,sans-serif">Go Live</text>
+      <g font-family="Rubik,sans-serif" font-size="14" font-weight="700" fill="#fff">
+       <circle cx="48" cy="145" r="12" fill="#e34f26"/><text x="44" y="150">1</text>
+       <circle cx="186" cy="78" r="12" fill="#e34f26"/><text x="182" y="83">2</text>
+       <circle cx="342" cy="43" r="12" fill="#e34f26"/><text x="338" y="48">3</text>
+       <circle cx="560" cy="168" r="12" fill="#e34f26"/><text x="556" y="173">4</text>
+       <circle cx="540" cy="369" r="10" fill="#e34f26"/><text x="536" y="374" font-size="12">5</text>
+      </g>
+     </svg>
+    </div>
+    <ol class="legend">
+     <li><b>1</b><span><strong>Extensions</strong>: add tools such as Live Server</span></li>
+     <li><b>2</b><span><strong>Explorer</strong>: the files in your folder</span></li>
+     <li><b>3</b><span><strong>Tab</strong>: a white dot means not saved yet</span></li>
+     <li><b>4</b><span><strong>Editor</strong>: where you type your code</span></li>
+     <li><b>5</b><span><strong>Go Live</strong>: opens your page in the browser</span></li>
+    </ol>
+   </div>
+   <div>
+    <h3 style="font-size:21px;margin-bottom:6px">Download and set up (about 10 minutes)</h3>
+    <ol class="steps" id="setupSteps">
+     <li><input type="checkbox" id="s1"><label for="s1">Go to <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a> and click <strong>Download for Windows</strong>.</label></li>
+     <li><input type="checkbox" id="s2"><label for="s2">Run the installer, accept the agreement and keep the defaults. Tick <strong>Add "Open with Code" action</strong>, then <strong>Install</strong>.</label></li>
+     <li><input type="checkbox" id="s3"><label for="s3">Open VS Code. Click <strong>Extensions</strong> (1), search <strong>Live Server</strong> by Ritwick Dey, click <strong>Install</strong>.</label></li>
+     <li><input type="checkbox" id="s4"><label for="s4">Make a folder on your desktop called <code>my-first-site</code>. In VS Code choose <strong>File → Open Folder</strong> and pick it.</label></li>
+     <li><input type="checkbox" id="s5"><label for="s5">Click the New File icon, name it <code>index.html</code>, and press <strong>Ctrl + S</strong> to save.</label></li>
+     <li><input type="checkbox" id="s6"><label for="s6">Type <code>!</code> and press <strong>Tab</strong>. VS Code writes the page skeleton for you. Right-click the file and choose <strong>Open with Live Server</strong>.</label></li>
+    </ol>
+    <div class="keys">
+     <div><kbd>! + Tab</kbd><br>Writes the HTML skeleton</div>
+     <div><kbd>Ctrl + S</kbd><br>Saves. Live Server refreshes the page</div>
+     <div><kbd>Ctrl + /</kbd><br>Turns a line into a comment</div>
+    </div>
+    <details class="hint"><summary>Lab PC won't let you install?</summary><p>On the same download page choose the <strong>.zip</strong> version for Windows. Unzip it and run <code>Code.exe</code>. No install rights needed.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MISSION 1 -->
+<section class="band mission" id="m1">
+ <div class="wrap">
+  <div class="mhead"><div class="num">1</div><div><h2>All About Me: your first HTML page</h2><p class="goal">Goal: a page with a heading, two paragraphs and a list of three favourite things.</p></div></div>
+  <div class="learn">
+   <div class="box"><h3>What is a tag?</h3><p>A tag is a label in angle brackets. Most come in pairs: an <strong>opening tag</strong> and a <strong>closing tag</strong> with a slash. The content sits between them. All together it is an <strong>element</strong>.</p><pre class="snip">&lt;p&gt;I love football.&lt;/p&gt;
+ ↑ open     content    ↑ close</pre></div>
+   <div class="box"><h3>Your first tags</h3>
+    <table class="tagtbl stack"><thead><tr><th>Tag</th><th>What it does</th></tr></thead><tbody>
+     <tr><td><code>&lt;h1&gt;</code></td><td>The main heading. Use only one per page</td></tr>
+     <tr><td><code>&lt;p&gt;</code></td><td>A paragraph of text</td></tr>
+     <tr><td><code>&lt;ul&gt;</code> <code>&lt;li&gt;</code></td><td>A bullet list and each item in it</td></tr>
+     <tr><td><code>&lt;strong&gt;</code></td><td>Important (bold) words</td></tr>
+     <tr><td><code>&lt;!-- --&gt;</code></td><td>A note for humans; the browser ignores it</td></tr>
+    </tbody></table></div>
+   <div class="box"><h3>The page skeleton</h3><p><code>&lt;head&gt;</code> holds information <em>about</em> the page, like the tab title. <code>&lt;body&gt;</code> holds everything the visitor <em>sees</em>.</p><p>Every page you ever write starts with this same skeleton.</p></div>
+  </div>
+  <div class="pg" data-pg="m1"></div>
+  <p class="lvl"><b>Level up:</b> make one word in a paragraph important with <code>&lt;strong&gt;</code>, and add an <code>&lt;h2&gt;</code> subheading above your list.</p>
+  <div class="vsc"><h3>Now in VS Code</h3><ol><li>Open <code>index.html</code> in your <code>my-first-site</code> folder.</li><li>Press <strong>Copy</strong> above the editor and paste over everything in VS Code, or better, type it yourself.</li><li>Save with <strong>Ctrl + S</strong> and check the page in Live Server.</li></ol></div>
+ </div>
+</section>
+
+<!-- MISSION 2 -->
+<style>
+.mixer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;align-items:end;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.mixer label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.mixer input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
+.mixer select{font:16px Inter,sans-serif;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink)}
+.mixer .chk{flex-direction:row;align-items:center;min-height:44px}
+.mixer .chk input{width:20px;height:20px}
+.mixer button{background:var(--css);color:#fff;border:0;min-height:44px}
+.contrast{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.contrast .sw{display:grid;place-items:center;min-width:110px;height:40px;border-radius:8px;font-weight:700;border:1px solid var(--line)}
+.contrast .ratio{font:700 20px Rubik,sans-serif;white-space:nowrap}
+.good{color:var(--ok)}.bad{color:var(--htmlk)}
+</style>
+<section class="band mission cssm" id="m2">
+ <div class="wrap">
+  <div class="mhead"><div class="num">2</div><div><h2>Dress your page in your favourite colours</h2><p class="goal">Goal: a separate <code>style.css</code> file that sets your page's background, text colour, heading colour and font.</p></div></div>
+  <div class="learn">
+   <div class="box"><h3>One CSS rule</h3><p>A <strong>selector</strong> picks the element. Inside the curly braces, each <strong>property: value;</strong> changes one thing.</p><pre class="snip">h1 {
+  color: white;
+  background-color: #6a0dad;
+}</pre><p style="margin-top:8px">Most CSS errors are a missing <code>{</code> <code>}</code> <code>:</code> or <code>;</code></p></div>
+   <div class="box"><h3>Link the clothes to the skeleton</h3><p>Put this one line inside <code>&lt;head&gt;</code> in <code>index.html</code>:</p><pre class="snip">&lt;link rel="stylesheet" href="style.css"&gt;</pre><p style="margin-top:8px">One CSS file can dress every page of a site, so all your pages match.</p></div>
+   <div class="box"><h3>Six useful properties</h3>
+    <table class="tagtbl stack"><thead><tr><th>Property</th><th>Changes</th></tr></thead><tbody>
+     <tr><td><code>background-color</code></td><td>Colour behind the element</td></tr>
+     <tr><td><code>color</code></td><td>Text colour</td></tr>
+     <tr><td><code>font-family</code></td><td>The font</td></tr>
+     <tr><td><code>text-align</code></td><td>left, center or right</td></tr>
+     <tr><td><code>padding</code></td><td>Space inside the edges</td></tr>
+     <tr><td><code>border-radius</code></td><td>Rounded corners</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="mixer" id="mixer">
+   <label for="cBg">Background<input type="color" id="cBg" value="#fff4e6"></label>
+   <label for="cInk">Text<input type="color" id="cInk" value="#2b2118"></label>
+   <label for="cAcc">Headings<input type="color" id="cAcc" value="#d9480f"></label>
+   <label for="cFont">Font<select id="cFont"><option>Arial, sans-serif</option><option>Verdana, sans-serif</option><option>Georgia, serif</option><option>"Trebuchet MS", sans-serif</option><option>"Courier New", monospace</option></select></label>
+   <label class="chk" for="cGrad"><input type="checkbox" id="cGrad"> Gradient</label>
+   <button type="button" id="mixApply">Write into style.css</button>
+   <div class="contrast" aria-live="polite"><span class="sw" id="cSw">Aa Sample</span><span>Text on background:</span><span class="ratio" id="cRatio"></span><span id="cVerdict"></span></div>
+  </div>
+  <div class="pg" data-pg="m2"></div>
+  <p class="lvl"><b>Level up:</b> give your list a box: <code>ul { background-color: white; padding: 16px 32px; border-radius: 12px; }</code>. Hover over any colour in VS Code to open its colour picker.</p>
+  <div class="vsc"><h3>Now in VS Code</h3><ol><li>In <code>my-first-site</code>, create a new file named <code>style.css</code>.</li><li>Paste your CSS into it, and add the <code>&lt;link&gt;</code> line to the <code>&lt;head&gt;</code> of <code>index.html</code>.</li><li>Save both files. If nothing changes, check that the file name in <code>href</code> is spelled exactly right.</li></ol></div>
+ </div>
+</section>
+
+<!-- MISSION 3 -->
+<section class="band mission" id="m3">
+ <div class="wrap">
+  <div class="mhead"><div class="num">3</div><div><h2>FitZone Gym: header, images, links and footer</h2><p class="goal">FitZone Gym has hired you. Goal: a home page split into three zones, with a logo, a menu of links and a footer.</p></div></div>
+  <div class="learn">
+   <div class="box"><h3>Page zones</h3><pre class="snip">&lt;body&gt;
+  &lt;header&gt; logo + menu &lt;/header&gt;
+  &lt;main&gt;   page content &lt;/main&gt;
+  &lt;footer&gt; contact, links &lt;/footer&gt;
+&lt;/body&gt;</pre><p style="margin-top:8px">These <strong>semantic</strong> tags tell browsers and screen readers what each part of the page is. You still use <code>&lt;p&gt;</code> for text inside them.</p></div>
+   <div class="box"><h3>Links: <code>&lt;a href&gt;</code></h3><pre class="snip">&lt;a href="join.html"&gt;Join&lt;/a&gt;</pre><p style="margin-top:8px"><code>&lt;a&gt;</code> makes the clickable link. <code>href</code> is an <strong>attribute</strong>, a setting inside the opening tag, that says where the link goes. Add <code>target="_blank"</code> to open it in a new tab.</p><p>Put links in <code>&lt;nav&gt;</code> to make a menu.</p></div>
+   <div class="box"><h3>Images: <code>&lt;img&gt;</code></h3><pre class="snip">&lt;img src="images/logo.png"
+     alt="FitZone Gym logo" width="80"&gt;</pre><p style="margin-top:8px"><code>src</code> is the file. <code>alt</code> is what a screen reader says when the picture can't be seen. <code>&lt;img&gt;</code> has <strong>no closing tag</strong>.</p><p>Images ready to use here: <code>images/logo.png</code>, <code>yoga.jpg</code>, <code>boxing.jpg</code>, <code>spin.jpg</code></p></div>
+  </div>
+  <div class="pg" data-pg="m3"></div>
+  <details class="hint"><summary>Stuck? Show a header example</summary><pre class="snip">&lt;header&gt;
+  &lt;img src="images/logo.png" alt="FitZone Gym logo" width="70"&gt;
+  &lt;nav&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt;
+    &lt;a href="join.html"&gt;Join&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre></details>
+  <p class="lvl"><b>Level up:</b> try breaking an image on purpose. Change <code>logo.png</code> to <code>logo2.png</code> and watch the <code>alt</code> text appear instead.</p>
+  <div class="vsc"><h3>Now in VS Code</h3><ol><li>Make a new folder <code>fitzone</code> with <code>index.html</code>, <code>style.css</code> and an <code>images</code> folder.</li><li>Save 3 or 4 free photos into <code>images</code>, then use their exact file names in <code>src</code>.</li><li>Open the <code>fitzone</code> folder in VS Code and Go Live.</li></ol></div>
+ </div>
+</section>
+
+<!-- MISSION 4 -->
+<section class="band mission" id="m4">
+ <div class="wrap">
+  <div class="mhead"><div class="num">4</div><div><h2>A class timetable with a table</h2><p class="goal">Goal: a table of gym classes with a name, a time and a photo in each row, plus a short offer under a heading.</p></div></div>
+  <div class="learn">
+   <div class="box"><h3>Table tags</h3>
+    <table class="tagtbl stack"><thead><tr><th>Tag</th><th>Means</th></tr></thead><tbody>
+     <tr><td><code>&lt;table&gt;</code></td><td>The whole table</td></tr>
+     <tr><td><code>&lt;tr&gt;</code></td><td>Table row</td></tr>
+     <tr><td><code>&lt;th&gt;</code></td><td>Heading cell (bold, top row)</td></tr>
+     <tr><td><code>&lt;td&gt;</code></td><td>Data cell (a normal box)</td></tr>
+    </tbody></table></div>
+   <div class="box"><h3>One row, three cells</h3><pre class="snip">&lt;tr&gt;
+  &lt;td&gt;Yoga&lt;/td&gt;
+  &lt;td&gt;7:00 am&lt;/td&gt;
+  &lt;td&gt;&lt;img src="images/yoga.jpg"
+       alt="Yoga class" width="80"&gt;&lt;/td&gt;
+&lt;/tr&gt;</pre></div>
+   <div class="box"><h3>Make it look like a table</h3><pre class="snip">table, th, td {
+  border: 1px solid #333;
+  border-collapse: collapse;
+  padding: 8px;
+}</pre><p style="margin-top:8px">Without CSS a table has no lines at all.</p></div>
+  </div>
+  <div class="pg" data-pg="m4"></div>
+  <p class="lvl"><b>Level up:</b> colour the heading row with <code>th { background-color: #e34f26; color: white; }</code>.</p>
+ </div>
+</section>
+
+<!-- MISSION 5 -->
+<section class="band mission cssm" id="m5">
+ <div class="wrap">
+  <div class="mhead"><div class="num">5</div><div><h2>The join page: a form and a date picker</h2><p class="goal">Goal: a second page, <code>join.html</code>, with email, password and start-date boxes, a Join button, and a link back home.</p></div></div>
+  <div class="learn">
+   <div class="box"><h3>Form pieces</h3>
+    <table class="tagtbl stack"><thead><tr><th>Code</th><th>Job</th></tr></thead><tbody>
+     <tr><td><code>&lt;form&gt;</code></td><td>Holds everything the user fills in</td></tr>
+     <tr><td><code>&lt;label for&gt;</code></td><td>The box's name. <code>for</code> must match the input's <code>id</code></td></tr>
+     <tr><td><code>type="email"</code></td><td>Checks for an @ sign</td></tr>
+     <tr><td><code>type="password"</code></td><td>Hides letters as dots</td></tr>
+     <tr><td><code>type="date"</code></td><td>The date picker: a pop-up calendar</td></tr>
+     <tr><td><code>required</code></td><td>Can't send it empty</td></tr>
+     <tr><td><code>&lt;button&gt;</code></td><td>Sends the form. A click is an <strong>event</strong></td></tr>
+    </tbody></table></div>
+   <div class="box"><h3>One labelled box</h3><pre class="snip">&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input type="email" id="email"
+       required&gt;</pre><p style="margin-top:8px">Click the word <em>Email</em> in the preview and the cursor jumps into the box. That's the label working, and screen readers read it out too.</p></div>
+   <div class="box"><h3>Try this</h3><ol><li>Press <strong>Join</strong> with the boxes empty. The browser stops you.</li><li>Click the date box to open the calendar.</li><li>Click <strong>Back to home</strong>. The preview opens <code>index.html</code>.</li></ol></div>
+  </div>
+  <div class="pg" data-pg="m5"></div>
+  <p class="lvl"><b>Level up:</b> add a dropdown: <code>&lt;select id="plan"&gt;&lt;option&gt;Monthly&lt;/option&gt;&lt;option&gt;Yearly&lt;/option&gt;&lt;/select&gt;</code> with its own label.</p>
+ </div>
+</section>
+
+<!-- MISSION 6 -->
+<section class="band mission" id="m6">
+ <div class="wrap">
+  <div class="mhead"><div class="num">6</div><div><h2>Bug hunt: link, test and fix</h2><p class="goal">A developer left this FitZone site with three bugs. Find and fix them, then test it the way professionals do.</p></div></div>
+  <div class="learn">
+   <div class="box"><h3>The four-minute test</h3><ol><li><strong>Images have alt:</strong> in VS Code press Ctrl + F and search <code>&lt;img</code>.</li><li><strong>Links work:</strong> click every link on every page.</li><li><strong>Readable without CSS:</strong> flip the CSS switch off. Does it still make sense?</li><li><strong>Easy to read:</strong> is text dark enough on its background?</li></ol></div>
+   <div class="box"><h3>Clues</h3><ul><li>File names must match <em>exactly</em>, capital letters included.</li><li>Every picture needs words for people who can't see it.</li><li>Light grey on white is hard to read for everyone.</li></ul></div>
+   <div class="box"><h3>In a real browser</h3><p>Press <strong>F12</strong>, open <strong>Lighthouse</strong>, tick <strong>Accessibility</strong> and click <strong>Analyze page load</strong>. It scores your page and lists what to fix.</p></div>
+  </div>
+  <div class="pg" data-pg="m6"></div>
+  <div class="vsc"><h3>Write it up like a pro</h3><p style="margin:0 0 6px">For one bug, note four things: <strong>Problem</strong> → <strong>What I changed</strong> → <strong>Before</strong> (screenshot) → <strong>After</strong> (screenshot). That is exactly how testers record a fix.</p></div>
+ </div>
+</section>
+
+<!-- PLAYGROUND STYLE -->
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ed{background:var(--ed);color:var(--edk);display:flex;flex-direction:column}
+.edbar,.pvbar{display:flex;align-items:center;gap:6px;padding:8px 10px;flex-wrap:wrap}
+.edbar{background:#181b21}
+.ftab{min-height:34px;padding:4px 12px;font:600 13px "JetBrains Mono",monospace;background:transparent;color:#a7adb8;border:0;border-radius:6px 6px 0 0;border-bottom:2px solid transparent}
+.ftab[aria-selected=true]{color:#fff;border-bottom-color:var(--html);background:#232730}
+.ftab.cssf[aria-selected=true]{border-bottom-color:#5aa9e6}
+.edbar .sp{flex:1}
+.tool{min-height:34px;padding:4px 10px;font-size:13px;background:#2a2f39;color:#e6e9ef;border:1px solid #3a404c}
+.tool.arm{background:#e34f26;border-color:#e34f26}
+textarea.code{flex:1;min-height:360px;width:100%;resize:vertical;border:0;background:var(--ed);color:var(--edk);font-size:14px;line-height:1.6;padding:12px 14px;tab-size:2;white-space:pre;overflow:auto}
+textarea.code:focus-visible{outline:2px solid #5aa9e6;outline-offset:-2px}
+.pv{display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line)}
+.pvbar{background:#f0f1f4;border-bottom:1px solid #dcdfe5;color:#1b1d22}
+.pvbar .addr{flex:1;background:#fff;border-radius:6px;padding:4px 10px;font:13px "JetBrains Mono",monospace;color:#5a606b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:120px}
+.pv iframe{flex:1;width:100%;min-height:360px;border:0;background:#fff}
+.toast{font-size:13px;background:#1f232b;color:#fff;padding:6px 10px;display:none}
+.toast.show{display:block}
+.checks{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;background:var(--card)}
+.mission:nth-of-type(even) .checks{background:var(--bg)}
+.checks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 18px}
+.checks li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.checks li i{flex:none;font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);font-size:13px;font-weight:700;margin-top:1px}
+.checks li.pass i{background:var(--ok);border-color:var(--ok);color:#fff}
+.checks li.pass{color:var(--mute)}
+.score{font:700 18px Rubik,sans-serif;white-space:nowrap;text-align:right}
+.score.all{color:var(--ok)}
+.chkh{grid-column:1/-1;font:700 16px Rubik,sans-serif}
+@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}.pv{border-left:0;border-top:1px solid var(--line)}textarea.code{min-height:280px}.pv iframe{min-height:320px}.checks{grid-template-columns:minmax(0,1fr)}.score{text-align:left}}
+</style>
+
+<!-- QUIZ + CHEAT SHEET -->
+<style>
+.endgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.endgrid h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-weight:600}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opts button{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:400}
+.q .opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.q .opts button.wrong{background:var(--htmlk);border-color:var(--htmlk);color:#fff}
+.q .why{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:1em}
+.qscore{font:700 20px Rubik,sans-serif}
+.cheat td:first-child{white-space:nowrap}
+.ga{background:var(--html);color:#fff}
+.ga h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.ga .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.ga .cols div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px 16px}
+.ga h3{font-size:18px;margin-bottom:6px}
+.ga p{margin:0}
+.ga code{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.3);color:#fff}
+.ga .note{margin-top:18px;max-width:70ch}
+@media(max-width:760px){.endgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="quiz">
+ <div class="wrap endgrid">
+  <div>
+   <h2>Exit ticket: five quick questions</h2>
+   <div id="quizBox"></div>
+   <p class="qscore" id="qScore" aria-live="polite"></p>
+  </div>
+  <div>
+   <h2>Cheat sheet</h2>
+   <div class="scroll"><table class="tagtbl cheat stack"><thead><tr><th>Tag</th><th>Use it for</th></tr></thead><tbody>
+    <tr><td><code>&lt;header&gt;</code></td><td>Top zone: logo and menu</td></tr>
+    <tr><td><code>&lt;nav&gt;</code></td><td>A group of menu links</td></tr>
+    <tr><td><code>&lt;main&gt;</code></td><td>The page's own content</td></tr>
+    <tr><td><code>&lt;footer&gt;</code></td><td>Bottom zone: contact, social links</td></tr>
+    <tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Headings, biggest to smallest</td></tr>
+    <tr><td><code>&lt;p&gt;</code></td><td>A paragraph</td></tr>
+    <tr><td><code>&lt;a href=""&gt;</code></td><td>A link to another page or site</td></tr>
+    <tr><td><code>&lt;img src="" alt=""&gt;</code></td><td>A picture with its description</td></tr>
+    <tr><td><code>&lt;table&gt; &lt;tr&gt; &lt;th&gt; &lt;td&gt;</code></td><td>Rows and columns of data</td></tr>
+    <tr><td><code>&lt;form&gt; &lt;label&gt; &lt;input&gt;</code></td><td>Boxes the user fills in</td></tr>
+    <tr><td><code>&lt;input type="date"&gt;</code></td><td>Date picker</td></tr>
+    <tr><td><code>&lt;button&gt;</code></td><td>An action the user clicks</td></tr>
+    <tr><td><code>&lt;link rel="stylesheet"&gt;</code></td><td>Connects your CSS file</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ga">
+ <div class="wrap">
+  <h2>You're ready for your GA</h2>
+  <div class="cols">
+   <div><h3>FitZone header</h3><p>Same skills make a restaurant logo with Home and Login links in the <code>&lt;nav&gt;</code>.</p></div>
+   <div><h3>Class timetable</h3><p>Same table, new columns: dish names, prices and photos for the menu.</p></div>
+   <div><h3>Join form</h3><p>Same form pieces: username or email, password, a Login button and a Forgot Password link.</p></div>
+   <div><h3>Bug hunt</h3><p>Same four checks for your accessibility checklist, plus a Problem, Change, Before, After table.</p></div>
+  </div>
+  <p class="note">Build the Excellent Restaurant pages yourself, from scratch, in VS Code. Use what you practised here, not a copy of FitZone. Keep both files in one folder, and spell every file name in <code>href</code> exactly.</p>
+ </div>
+</section>
+
+<!-- STARTER FILES -->
+<script type="text/plain" id="t-m1-index.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All About Me</title>
+</head>
+<body>
+  <h1>Hi, I'm Sara</h1>
+  <p>I am a software development trainee.</p>
+
+  <!-- Mission: add a second paragraph about your hobby -->
+
+  <!-- Mission: add a list of 3 favourite things -->
+  <ul>
+    <li>Football</li>
+  </ul>
+</body>
+</html></script>
+<script type="text/plain" id="t-m2-index.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All About Me</title>
+  <!-- Mission: link your style.css file on the line below -->
+
+</head>
+<body>
+  <h1>Hi, I'm Sara</h1>
+  <p>I am a software development trainee.</p>
+  <p>In my free time I play <strong>football</strong>.</p>
+  <ul>
+    <li>Football</li>
+    <li>Coding</li>
+    <li>Kabsa</li>
+  </ul>
+</body>
+</html></script>
+<script type="text/plain" id="t-m2-style.css">/* Pick colours above and press "Write into style.css",
+   or write your own rules here */
+body {
+  background-color: lightyellow;
+}
+</script>
+<script type="text/plain" id="t-m3-index.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitZone Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <!-- Mission: add the logo image here (images/logo.png) -->
+    <h1>FitZone Gym</h1>
+    <!-- Mission: add a <nav> with links to index.html and join.html -->
+  </header>
+
+  <main>
+    <h2>Train your way</h2>
+    <p>Classes every day from 7 am. Your first week is free.</p>
+  </main>
+
+  <!-- Mission: add a <footer> with a phone number and an Instagram link -->
+
+</body>
+</html></script>
+<script type="text/plain" id="t-m3-style.css">body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #fff4e6;
+}
+header {
+  background-color: #1f232b;
+  color: white;
+  padding: 12px 20px;
+}
+header a {
+  color: #ffd2c2;
+  margin-right: 12px;
+}
+main {
+  padding: 20px;
+}
+footer {
+  background-color: #1f232b;
+  color: white;
+  padding: 12px 20px;
+}
+footer a {
+  color: #ffd2c2;
+}
+</script>
+<script type="text/plain" id="t-m4-index.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitZone Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h2>Class timetable</h2>
+    <table>
+      <tr>
+        <th>Class</th>
+        <th>Time</th>
+        <th>Photo</th>
+      </tr>
+      <tr>
+        <td>Yoga</td>
+        <td>7:00 am</td>
+        <td><img src="images/yoga.jpg" alt="Yoga class" width="80"></td>
+      </tr>
+      <!-- Mission: add rows for Boxing (6:00 pm) and Spin (8:00 pm) -->
+    </table>
+
+    <!-- Mission: add an <h2> "This month's offer" and a <p> about it -->
+  </main>
+</body>
+</html></script>
+<script type="text/plain" id="t-m4-style.css">body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+/* Mission: give the table borders and padding */
+</script>
+<script type="text/plain" id="t-m5-join.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Join FitZone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Join FitZone</h1>
+  <form>
+    <label for="email">Email</label>
+    <input type="email" id="email" required>
+
+    <!-- Mission: add a labelled password box -->
+
+    <!-- Mission: add a labelled date picker for the start date -->
+
+    <!-- Mission: add a Join button -->
+  </form>
+
+  <!-- Mission: add a link back to index.html -->
+</body>
+</html></script>
+<script type="text/plain" id="t-m5-index.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitZone Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>FitZone Gym home</h1>
+  <p>You found the home page. Your link works!</p>
+  <a href="join.html">Go to the join page</a>
+</body>
+</html></script>
+<script type="text/plain" id="t-m5-style.css">body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #eef5fc;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 320px;
+}
+input, button {
+  font-size: 16px;
+  padding: 8px;
+}
+button {
+  background-color: #1572b6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+</script>
+<script type="text/plain" id="t-m6-index.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitZone Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" width="60">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Join.html">Join</a>
+    </nav>
+  </header>
+  <main>
+    <h1>FitZone Gym</h1>
+    <p>Train your way. Classes every day from 7 am.</p>
+    <table>
+      <tr><th>Class</th><th>Time</th></tr>
+      <tr><td>Yoga</td><td>7:00 am</td></tr>
+      <tr><td>Spin</td><td>8:00 pm</td></tr>
+    </table>
+  </main>
+  <footer>
+    <p>Call us: 011 555 0123</p>
+  </footer>
+</body>
+</html></script>
+<script type="text/plain" id="t-m6-join.html"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Join FitZone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="FitZone Gym logo" width="60">
+  </header>
+  <main>
+    <h1>Join FitZone</h1>
+    <form>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="start">Start date</label>
+      <input type="date" id="start">
+      <button type="submit">Join</button>
+    </form>
+    <p><a href="index.html">Back to home</a></p>
+  </main>
+</body>
+</html></script>
+<script type="text/plain" id="t-m6-style.css">body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: white;
+}
+header {
+  background-color: #1f232b;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+nav a {
+  color: white;
+  margin-right: 12px;
+}
+main {
+  padding: 20px;
+}
+p {
+  color: #c9c9c9;
+}
+td, th {
+  border: 1px solid #333;
+  padding: 6px;
+}
+</script>
+
+<script>
+{
+const SVG = s => 'data:image/svg+xml,' + encodeURIComponent(s);
+const IMG = {
+  'images/logo.png': SVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#e34f26"/><circle cx="60" cy="60" r="46" fill="#c13b17"/><rect x="34" y="55" width="52" height="10" rx="3" fill="#fff"/><rect x="22" y="40" width="12" height="40" rx="4" fill="#fff"/><rect x="86" y="40" width="12" height="40" rx="4" fill="#fff"/><rect x="12" y="48" width="10" height="24" rx="3" fill="#ffd2c2"/><rect x="98" y="48" width="10" height="24" rx="3" fill="#ffd2c2"/></svg>'),
+  'images/yoga.jpg': SVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="#bfe6dc"/><circle cx="128" cy="26" r="14" fill="#fff6c9"/><rect x="20" y="98" width="120" height="8" rx="4" fill="#2b8a6e"/><circle cx="80" cy="38" r="9" fill="#5b3a29"/><path d="M80 48 L80 74 M80 54 L56 40 M80 54 L104 40 M80 74 L60 98 M80 74 L100 98" stroke="#1f5f4c" stroke-width="7" stroke-linecap="round"/></svg>'),
+  'images/boxing.jpg': SVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="#ffd9cc"/><rect x="0" y="92" width="160" height="28" fill="#f4b8a3"/><path d="M56 34 q0-18 22-18 h14 q22 0 22 22 v22 q0 16-16 16 h-26 q-16 0-16-16z" fill="#d62f2f"/><path d="M56 52 q-14 0-14 12 q0 12 14 12" fill="#b22424"/><rect x="62" y="76" width="44" height="18" rx="3" fill="#fff"/><path d="M70 30 q10-6 22-2" stroke="#ff8a8a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'),
+  'images/spin.jpg': SVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="#cfe3f6"/><rect y="100" width="160" height="20" fill="#9cc2e6"/><circle cx="48" cy="84" r="18" fill="none" stroke="#1f232b" stroke-width="6"/><circle cx="116" cy="84" r="18" fill="none" stroke="#1f232b" stroke-width="6"/><path d="M48 84 L74 52 L104 52 L116 84 M74 52 L84 84 L48 84 M104 52 L110 40 M66 46 h18" stroke="#1572b6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+};
+
+const T = id => (document.getElementById('t-' + id)?.textContent || '').replace(/^\n/, '');
+const parse = h => new DOMParser().parseFromString(h || '', 'text/html');
+const all = (d, s) => [...d.querySelectorAll(s)];
+const txt = el => (el?.textContent || '').trim();
+
+const MISSIONS = {
+  m1: { name: 'All About Me', files: ['index.html'], start: 'index.html',
+    checks: [
+      ['Starts with <!DOCTYPE html>', c => /^\s*<!doctype html>/i.test(c.raw('index.html'))],
+      ['Has a <title> in the head', c => txt(c.doc('index.html').querySelector('title')).length > 0],
+      ['Exactly one <h1> heading', c => all(c.doc('index.html'), 'h1').length === 1],
+      ['At least two <p> paragraphs', c => all(c.doc('index.html'), 'p').filter(p => txt(p)).length >= 2],
+      ['A <ul> list with 3 or more <li> items', c => all(c.doc('index.html'), 'ul li').filter(li => txt(li)).length >= 3],
+      ['Every tag you opened is closed', c => balanced(c.raw('index.html'))]
+    ]},
+  m2: { name: 'Dress your page', files: ['index.html', 'style.css'], start: 'index.html',
+    checks: [
+      ['index.html links to style.css', c => !!c.doc('index.html').querySelector('link[rel=stylesheet][href="style.css"]')],
+      ['body has a background colour', c => rule(c.raw('style.css'), 'body', /background(-color)?\s*:/)],
+      ['body has a text colour', c => rule(c.raw('style.css'), 'body', /(^|[;{\s])color\s*:/)],
+      ['h1 has its own colour', c => rule(c.raw('style.css'), 'h1', /(^|[;{\s])color\s*:/)],
+      ['A font-family is set', c => /font-family\s*:/.test(c.raw('style.css'))],
+      ['Every { has a matching }', c => { const s = c.raw('style.css'); return (s.match(/{/g) || []).length === (s.match(/}/g) || []).length && /}/.test(s); }]
+    ]},
+  m3: { name: 'Header & links', files: ['index.html', 'style.css'], start: 'index.html', images: true,
+    checks: [
+      ['A <header>, <main> and <footer>', c => ['header', 'main', 'footer'].every(t => c.doc('index.html').querySelector(t))],
+      ['The logo <img> is inside the header', c => !!c.doc('index.html').querySelector('header img[src]')],
+      ['Every image has alt text', c => { const i = all(c.doc('index.html'), 'img'); return i.length > 0 && i.every(x => (x.getAttribute('alt') || '').trim()); }],
+      ['A <nav> with links to index.html and join.html', c => { const h = all(c.doc('index.html'), 'nav a').map(a => a.getAttribute('href')); return h.includes('index.html') && h.includes('join.html'); }],
+      ['The footer has a <p> with contact details', c => !!c.doc('index.html').querySelector('footer p')],
+      ['The footer has a social media link', c => all(c.doc('index.html'), 'footer a').some(a => /^https?:\/\//.test(a.getAttribute('href') || ''))]
+    ]},
+  m4: { name: 'Timetable', files: ['index.html', 'style.css'], start: 'index.html', images: true,
+    checks: [
+      ['The table has 3 heading cells <th>', c => all(c.doc('index.html'), 'th').length >= 3],
+      ['At least 3 class rows (plus the heading row)', c => all(c.doc('index.html'), 'tr').filter(r => r.querySelector('td')).length >= 3],
+      ['Each class row has a photo', c => { const r = all(c.doc('index.html'), 'tr').filter(r => r.querySelector('td')); return r.length >= 3 && r.every(x => x.querySelector('img')); }],
+      ['Every image has alt text', c => all(c.doc('index.html'), 'img').every(x => (x.getAttribute('alt') || '').trim())],
+      ['An offer: an <h2> and a <p> after the table', c => { const d = c.doc('index.html'); return all(d, 'h2').length >= 2 && all(d, 'p').length >= 1; }],
+      ['The table has borders in style.css', c => /border\s*:/.test(c.raw('style.css'))]
+    ]},
+  m5: { name: 'Join form', files: ['join.html', 'index.html', 'style.css'], start: 'join.html',
+    checks: [
+      ['An email box with a matching <label>', c => labelled(c.doc('join.html'), 'email')],
+      ['A password box with a matching <label>', c => labelled(c.doc('join.html'), 'password')],
+      ['A date picker with a matching <label>', c => labelled(c.doc('join.html'), 'date')],
+      ['A Join <button> inside the form', c => !!c.doc('join.html').querySelector('form button, form input[type=submit]')],
+      ['Email and password are required', c => { const d = c.doc('join.html'); return !!d.querySelector('input[type=email][required]') && !!d.querySelector('input[type=password][required]'); }],
+      ['A link back to index.html', c => all(c.doc('join.html'), 'a').some(a => a.getAttribute('href') === 'index.html')]
+    ]},
+  m6: { name: 'Bug hunt', files: ['index.html', 'join.html', 'style.css'], start: 'index.html', images: true,
+    checks: [
+      ['Bug 1: every link goes to a page that exists', c => ['index.html', 'join.html'].every(f => all(c.doc(f), 'a[href]').map(a => a.getAttribute('href')).filter(h => !/^(https?:|#|mailto:|tel:)/.test(h)).every(h => c.files[h] !== undefined))],
+      ['Bug 2: every image has alt text', c => ['index.html', 'join.html'].every(f => all(c.doc(f), 'img').every(x => (x.getAttribute('alt') || '').trim()))],
+      ['Bug 3: paragraph text is dark enough (4.5 : 1)', c => c.state.contrastOk === true],
+      ['Both pages share header, logo and style.css', c => ['index.html', 'join.html'].every(f => c.doc(f).querySelector('header img') && c.doc(f).querySelector('link[href="style.css"]'))],
+      ['You tested the page with CSS switched off', c => c.state.cssTested === true],
+      ['Home has a <footer>', c => !!c.doc('index.html').querySelector('footer')]
+    ]}
+};
+
+function balanced(h) {
+  const voids = new Set(['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr','!doctype']);
+  const st = [];
+  const re = /<\/?([a-zA-Z!][a-zA-Z0-9-]*)[^>]*?>/g;
+  const clean = h.replace(/<!--[\s\S]*?-->/g, '');
+  let m;
+  while ((m = re.exec(clean))) {
+    const t = m[1].toLowerCase();
+    if (voids.has(t) || m[0].endsWith('/>')) continue;
+    if (m[0][1] === '/') { if (st.pop() !== t) return false; } else st.push(t);
+  }
+  return st.length === 0;
+}
+function rule(css, sel, re) {
+  const clean = (css || '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rx = /([^{}]+)\{([^}]*)\}/g; let m;
+  while ((m = rx.exec(clean))) {
+    if (m[1].split(',').map(s => s.trim().toLowerCase()).includes(sel) && re.test(' ' + m[2])) return true;
+  }
+  return false;
+}
+function labelled(d, type) {
+  const i = d.querySelector('form input[type=' + type + ']');
+  if (!i || !i.id) return false;
+  return all(d, 'label').some(l => l.getAttribute('for') === i.id && txt(l));
+}
+
+// ---------- storage ----------
+const KEY = 'web-missions-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+store.code = store.code || {}; store.done = store.done || {}; store.setup = store.setup || {}; store.quiz = store.quiz || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+// ---------- colour maths ----------
+function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function lum(rgb) { const a = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function cssRgb(s) { const m = (s || '').match(/[\d.]+/g); return m ? { rgb: m.slice(0, 3).map(Number), a: m[3] === undefined ? 1 : Number(m[3]) } : null; }
+
+// ---------- playground ----------
+const PG = {};
+function notFound(f) {
+  return '<!DOCTYPE html><html><body style="font-family:Arial,sans-serif;padding:30px;color:#1b1d22"><h1 style="color:#c13b17">404: file not found</h1><p>The browser looked for <code style="background:#f0f1f4;padding:2px 6px">' + esc(f) + '</code> but there is no file with that exact name in this folder.</p><p>Check the spelling and capital letters in your <code>href</code>.</p></body></html>';
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function compose(p, page) {
+  const files = p.files;
+  if (files[page] === undefined) return notFound(page);
+  let h = files[page];
+  h = h.replace(/<link\b[^>]*>/gi, tag => {
+    if (!/rel\s*=\s*["']?stylesheet/i.test(tag)) return tag;
+    const m = tag.match(/href\s*=\s*["']([^"']*)["']/i);
+    const f = m ? m[1] : '';
+    if (p.cssOff || files[f] === undefined || !f.endsWith('.css')) return '';
+    return '<style>' + files[f].replace(/<\/style/gi, '') + '</style>';
+  });
+  h = h.replace(/(<img\b[^>]*?\ssrc\s*=\s*["'])([^"']*)(["'])/gi, (m, a, src, b) => a + (IMG[src] || IMG[src.replace(/^\.\//, '')] || src) + b);
+  return h;
+}
+
+function makePG(el) {
+  const id = el.dataset.pg, M = MISSIONS[id];
+  const saved = store.code[id] || {};
+  const p = { id, M, el, files: {}, cur: M.start, page: M.start, cssOff: false, state: { cssTested: !!saved.__cssTested } };
+  M.files.forEach(f => p.files[f] = typeof saved[f] === 'string' ? saved[f] : T(id + '-' + f));
+  PG[id] = p;
+  el.innerHTML =
+    '<div class="ed"><div class="edbar" role="tablist" aria-label="Files">' +
+    M.files.map(f => '<button class="ftab' + (f.endsWith('.css') ? ' cssf' : '') + '" role="tab" data-f="' + f + '">' + f + '</button>').join('') +
+    '<span class="sp"></span><button class="tool" data-a="copy">Copy</button><button class="tool" data-a="reset">Reset</button></div>' +
+    '<textarea class="code" id="code-' + id + '" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div>' +
+    '<div class="pv"><div class="pvbar"><span class="dots"><i></i><i></i><i></i></span><span class="addr"></span><button class="switch" aria-pressed="true" data-a="css">CSS <span></span></button></div>' +
+    '<div class="toast" role="status"></div><iframe title="Live preview"></iframe></div>' +
+    '<div class="checks"><div class="chkh">Checklist</div><ul></ul><div class="score"></div></div>';
+  p.ta = el.querySelector('textarea'); p.fr = el.querySelector('iframe'); p.addr = el.querySelector('.addr'); p.toastEl = el.querySelector('.toast');
+  p.ul = el.querySelector('.checks ul'); p.scoreEl = el.querySelector('.score'); p.sw = el.querySelector('[data-a=css]');
+  el.querySelectorAll('.ftab').forEach(b => b.addEventListener('click', () => openFile(p, b.dataset.f)));
+  el.querySelector('[data-a=copy]').addEventListener('click', e => copy(p, e.currentTarget));
+  const rb = el.querySelector('[data-a=reset]');
+  rb.addEventListener('click', () => {
+    if (!rb.classList.contains('arm')) { rb.classList.add('arm'); rb.textContent = 'Sure? Click again'; setTimeout(() => { rb.classList.remove('arm'); rb.textContent = 'Reset'; }, 3000); return; }
+    rb.classList.remove('arm'); rb.textContent = 'Reset';
+    M.files.forEach(f => p.files[f] = T(id + '-' + f)); p.state.cssTested = false; persist(p);
+    p.ta.value = p.files[p.cur]; p.page = M.start; render(p);
+  });
+  p.sw.addEventListener('click', () => {
+    p.cssOff = !p.cssOff; p.sw.setAttribute('aria-pressed', String(!p.cssOff));
+    if (p.cssOff) { p.state.cssTested = true; persist(p); toast(p, 'CSS is off. This is how a screen reader or a very old browser meets your page.'); }
+    render(p);
+  });
+  let timer;
+  p.ta.addEventListener('input', () => { p.files[p.cur] = p.ta.value; clearTimeout(timer); timer = setTimeout(() => { persist(p); render(p); }, 280); });
+  p.ta.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const s = p.ta.selectionStart; p.ta.setRangeText('  ', s, p.ta.selectionEnd, 'end'); p.ta.dispatchEvent(new Event('input')); }
+  });
+  p.fr.addEventListener('load', () => wire(p));
+  openFile(p, M.start);
+}
+function openFile(p, f) {
+  p.cur = f; p.ta.value = p.files[f];
+  p.el.querySelectorAll('.ftab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.f === f)));
+  if (f.endsWith('.html')) p.page = f;
+  render(p);
+}
+function persist(p) { store.code[p.id] = Object.assign({}, p.files, { __cssTested: p.state.cssTested }); save(); }
+function render(p) {
+  p.addr.textContent = 'fitzone/' + p.page;
+  if (p.id === 'm1' || p.id === 'm2') p.addr.textContent = 'my-first-site/' + p.page;
+  p.fr.srcdoc = compose(p, p.page);
+  if (p.id !== 'm6') runChecks(p);
+}
+function wire(p) {
+  let d; try { d = p.fr.contentDocument; } catch (e) { return; }
+  if (!d) return;
+  d.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (h.startsWith('#')) return;
+    e.preventDefault();
+    if (/^https?:/i.test(h)) { toast(p, 'Outside link to ' + h + '. In your real browser this opens that website.'); return; }
+    const f = h.split('#')[0].replace(/^\.\//, '');
+    p.page = f;
+    if (p.files[f] !== undefined) { openFile(p, f); toast(p, 'Link worked: opened ' + f); }
+    else { p.addr.textContent = 'fitzone/' + f; p.fr.srcdoc = notFound(f); toast(p, 'Broken link: there is no file called ' + f); }
+  });
+  d.addEventListener('submit', e => { e.preventDefault(); toast(p, 'Form submitted. On a real site the details would now go to a server.'); });
+  if (p.id === 'm6') {
+    if (p.page === 'index.html' && p.files['index.html'] !== undefined && !p.cssOff) {
+      const para = d.querySelector('main p') || d.querySelector('p');
+      if (para) {
+        const w = d.defaultView, fg = cssRgb(w.getComputedStyle(para).color);
+        let n = para, bg = null;
+        while (n && n.nodeType === 1) { const c = cssRgb(w.getComputedStyle(n).backgroundColor); if (c && c.a > 0) { bg = c.rgb; break; } n = n.parentElement; }
+        p.state.contrast = fg ? ratio(fg.rgb, bg || [255, 255, 255]) : 0;
+        p.state.contrastOk = p.state.contrast >= 4.5;
+      }
+    }
+    runChecks(p);
+  }
+}
+function runChecks(p) {
+  const cache = {};
+  const c = { files: p.files, state: p.state, raw: f => p.files[f] || '', doc: f => cache[f] || (cache[f] = parse(p.files[f])) };
+  const res = p.M.checks.map(([label, fn]) => { let ok = false; try { ok = !!fn(c); } catch (e) {} return [label, ok]; });
+  p.ul.innerHTML = res.map(([l, ok]) => '<li class="' + (ok ? 'pass' : '') + '"><i aria-hidden="true">' + (ok ? '✓' : '') + '</i><span>' + esc(l) + (ok ? '<span class="sr" style="position:absolute;left:-9999px"> (done)</span>' : '') + '</span></li>').join('');
+  const n = res.filter(r => r[1]).length, tot = res.length;
+  if (p.id === 'm6' && p.state.contrast !== undefined) {
+    p.ul.children[2].querySelector('span').append(' (now ' + p.state.contrast.toFixed(1) + ' : 1)');
+  }
+  p.scoreEl.textContent = n === tot ? 'Mission complete' : n + ' of ' + tot + ' done';
+  p.scoreEl.classList.toggle('all', n === tot);
+  const was = !!store.done[p.id];
+  store.done[p.id] = n === tot;
+  if (was !== store.done[p.id]) { save(); drawTrail(); }
+}
+function toast(p, msg) { p.toastEl.textContent = msg; p.toastEl.classList.add('show'); clearTimeout(p.tt); p.tt = setTimeout(() => p.toastEl.classList.remove('show'), 4200); }
+function copy(p, btn) {
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1600); };
+  const fall = () => { p.ta.focus(); p.ta.select(); btn.textContent = 'Press Ctrl + C'; setTimeout(() => btn.textContent = 'Copy', 2400); };
+  try { navigator.clipboard.writeText(p.ta.value).then(done, fall); } catch (e) { fall(); }
+}
+
+// ---------- trail ----------
+const TRAIL = [['m0', 'VS Code'], ['m1', 'All about me'], ['m2', 'Colours'], ['m3', 'Header & links'], ['m4', 'Timetable'], ['m5', 'Join form'], ['m6', 'Bug hunt'], ['quiz', 'Exit ticket']];
+function drawTrail() {
+  const setupDone = [1, 2, 3, 4, 5, 6].every(i => store.setup['s' + i]);
+  const doneOf = k => k === 'm0' ? setupDone : k === 'quiz' ? store.quiz.score === 5 : !!store.done[k];
+  const count = TRAIL.filter(t => doneOf(t[0])).length;
+  document.getElementById('trail').innerHTML = TRAIL.map((t, i) => '<a href="#' + t[0] + '" class="' + (doneOf(t[0]) ? 'done' : '') + '"><b>' + (doneOf(t[0]) ? '✓' : (t[0] === 'quiz' ? '?' : i)) + '</b>' + t[1] + '</a>').join('') + '<span class="meter">' + count + ' of ' + TRAIL.length + ' complete</span>';
+}
+
+// ---------- setup checklist ----------
+document.querySelectorAll('#setupSteps input').forEach(cb => {
+  cb.checked = !!store.setup[cb.id];
+  cb.addEventListener('change', () => { store.setup[cb.id] = cb.checked; save(); drawTrail(); });
+});
+
+// ---------- hero ----------
+document.getElementById('heroLogo').src = IMG['images/logo.png'];
+document.querySelectorAll('#heroStage [data-img]').forEach(i => i.src = IMG[i.dataset.img]);
+const heroSw = document.getElementById('heroSw'), heroStage = document.getElementById('heroStage');
+heroSw.addEventListener('click', () => { const on = heroSw.getAttribute('aria-pressed') !== 'true'; heroSw.setAttribute('aria-pressed', String(on)); heroStage.classList.toggle('on', on); });
+
+// ---------- build playgrounds ----------
+document.querySelectorAll('.pg').forEach(makePG);
+
+// ---------- colour mixer ----------
+const cBg = document.getElementById('cBg'), cInk = document.getElementById('cInk'), cAcc = document.getElementById('cAcc'), cFont = document.getElementById('cFont'), cGrad = document.getElementById('cGrad');
+function mix() {
+  const r = ratio(hexRgb(cBg.value), hexRgb(cInk.value));
+  const sw = document.getElementById('cSw'); sw.style.background = cBg.value; sw.style.color = cInk.value; sw.style.fontFamily = cFont.value;
+  document.getElementById('cRatio').textContent = r.toFixed(1) + ' : 1';
+  const v = document.getElementById('cVerdict');
+  v.textContent = r >= 7 ? 'Very easy to read' : r >= 4.5 ? 'Easy to read (passes WCAG 4.5 : 1)' : 'Too faint. WCAG asks for at least 4.5 : 1';
+  v.className = r >= 4.5 ? 'good' : 'bad';
+}
+[cBg, cInk, cAcc, cFont, cGrad].forEach(x => x.addEventListener('input', mix));
+document.getElementById('mixApply').addEventListener('click', () => {
+  const p = PG.m2, bg = cGrad.checked ? 'background: linear-gradient(135deg, ' + cBg.value + ', ' + cAcc.value + '40);' : 'background-color: ' + cBg.value + ';';
+  p.files['style.css'] = 'body {\n  ' + bg + '\n  color: ' + cInk.value + ';\n  font-family: ' + cFont.value + ';\n  padding: 20px;\n}\n\nh1 {\n  color: ' + cAcc.value + ';\n  text-align: center;\n}\n\nstrong {\n  color: ' + cAcc.value + ';\n}\n\nli {\n  margin-bottom: 6px;\n}\n';
+  persist(p); openFile(p, 'style.css');
+});
+mix();
+
+// ---------- quiz ----------
+const QUIZ = [
+  ['Which tag makes the main heading of a page?', ['<p>', '<h1>', '<head>'], 1, '<h1> is the main heading. <head> holds information about the page and is not shown.'],
+  ['Which line connects a CSS file to your page?', ['<link rel="stylesheet" href="style.css">', '<a href="style.css">', '<css src="style.css">'], 0, 'The <link> tag goes inside <head>.'],
+  ['What does the alt attribute of <img> do?', ['Makes the image bigger', 'Describes the image for people who cannot see it', 'Adds a border'], 1, 'Screen readers speak the alt text. Your GA checks for it.'],
+  ['Which input shows a pop-up calendar?', ['<input type="calendar">', '<input type="time">', '<input type="date">'], 2, 'type="date" is the date picker.'],
+  ['Your link to login.html opens "file not found". The file is Login.html. Why?', ['Capital letters must match exactly', 'Links only work online', 'You need a <button>'], 0, 'login.html and Login.html are different names. Spell it exactly.']
+];
+const qb = document.getElementById('quizBox');
+qb.innerHTML = QUIZ.map((q, i) => '<div class="q"><p>' + (i + 1) + '. ' + esc(q[0]) + '</p><div class="opts">' + q[1].map((o, j) => '<button type="button" data-q="' + i + '" data-o="' + j + '">' + esc(o) + '</button>').join('') + '</div><p class="why" id="why' + i + '" aria-live="polite"></p></div>').join('');
+store.quiz.ans = store.quiz.ans || {};
+function showQ(i) {
+  const a = store.quiz.ans[i]; if (a === undefined) return;
+  qb.querySelectorAll('[data-q="' + i + '"]').forEach(b => { const o = +b.dataset.o; b.classList.toggle('right', o === QUIZ[i][2]); b.classList.toggle('wrong', o === a && a !== QUIZ[i][2]); });
+  document.getElementById('why' + i).textContent = (a === QUIZ[i][2] ? 'Correct. ' : 'Not quite. ') + QUIZ[i][3];
+}
+function qScore() {
+  const n = Object.keys(store.quiz.ans).length, s = QUIZ.filter((q, i) => store.quiz.ans[i] === q[2]).length;
+  store.quiz.score = s;
+  document.getElementById('qScore').textContent = n ? 'Score: ' + s + ' of ' + QUIZ.length + (n === QUIZ.length && s < QUIZ.length ? '. Pick a different answer on any red one to try again.' : '') : '';
+}
+qb.addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]'); if (!b) return;
+  const i = +b.dataset.q; store.quiz.ans[i] = +b.dataset.o; showQ(i); qScore(); save(); drawTrail();
+});
+QUIZ.forEach((q, i) => showQ(i)); qScore();
+drawTrail();
+}
+</script>
+</body>
+</html>
